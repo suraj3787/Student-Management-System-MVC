@@ -1,0 +1,109 @@
+﻿@model PagedList.IPagedList<StudentProj.Models.Students>
+@using PagedList.Mvc
+
+@{
+    ViewBag.Title = "Student List";
+}
+
+<h2>Student List</h2>
+
+<p>
+    @Html.ActionLink("Add New Student", "Create", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Upload Excel", "UploadExcel", null, new { @class = "btn btn-info" })
+    @Html.ActionLink(
+    "Export to Excel",
+    "ExportToExcel",
+    new { search = Request["search"], course = Request["course"] },
+    new { @class = "btn btn-success" }
+)
+
+
+</p>
+
+<!-- 🔍 Search & Filter -->
+@using (Html.BeginForm("Index", "Student", FormMethod.Get))
+{
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control"
+                   placeholder="Search by Name" value="@Request["search"]" />
+        </div>
+
+        <div class="col-md-4">
+            <select name="course" class="form-control">
+                <option value="">-- All Courses --</option>
+                <option value="BCA">BCA</option>
+                <option value="MCA">MCA</option>
+                <option value="B.Tech">B.Tech</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input type="submit" value="Search" class="btn btn-success" />
+        </div>
+    </div>
+}
+
+<br />
+
+<!-- 📋 Student Table -->
+<table class="table table-bordered table-striped">
+    <tr>
+
+        <th>Name</th>
+        <th>Email</th>
+        <th>DOB</th>
+        <th>Course</th>
+        <th>Mobile</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Email</td>
+            <td>@item.DateOfBirth.ToShortDateString()</td>
+            <td>@item.Course</td>
+            <td>@item.MobileNumber</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.Id },
+                    new { @class = "btn btn-warning btn-sm" })
+                |
+                @Html.ActionLink(
+    "Delete",
+    "Delete",
+    new { id = item.Id },
+    new { @class = "btn btn-danger btn-sm" }
+)
+
+            </td>
+        </tr>
+    }
+</table>
+
+<!-- 📄 Pagination -->
+@*<div>
+        @Html.PagedListPager(Model, page => Url.Action("Index",
+            new { page, search = Request["search"], course = Request["course"] }))
+    </div>*@
+
+<div class="text-center">
+    @Html.PagedListPager(
+        Model,
+        page => Url.Action("Index",
+        new
+        {
+            page,
+            search = Request["search"],
+            course = Request["course"],
+            sortOrder = Request["sortOrder"]
+        }),
+        new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            UlElementClasses = new[] { "pagination", "justify-content-center" }
+        }
+    )
+</div>
+

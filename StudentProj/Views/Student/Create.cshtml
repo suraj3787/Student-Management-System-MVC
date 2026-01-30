@@ -1,0 +1,51 @@
+﻿@model StudentProj.Models.Students
+@{
+    ViewBag.Title = "Create Student";
+}
+
+<h2>Create Student</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+       
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Email)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.DateOfBirth)
+        @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}",
+            new { @type = "date", @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.DateOfBirth)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Course)
+        @Html.DropDownListFor(m => m.Course,        
+            new SelectList(new[] { "BCA", "MCA", "B.Tech" }),
+            "-- Select Course --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Course)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.MobileNumber)
+        @Html.TextBoxFor(m => m.MobileNumber, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.MobileNumber)
+    </div>
+
+    <br />
+
+    <input type="submit" value="Save" class="btn btn-success" />
+    @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-secondary" })
+}

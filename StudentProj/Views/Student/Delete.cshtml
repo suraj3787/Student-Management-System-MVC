@@ -1,0 +1,29 @@
+﻿@model StudentProj.Models.Students
+
+@{
+    ViewBag.Title = "Delete Student";
+}
+
+<h2>Are you sure you want to delete this student?</h2>
+
+<hr />
+
+<dl class="dl-horizontal">
+    <dt>Name</dt>
+    <dd>@Model.Name</dd>
+
+    <dt>Email</dt>
+    <dd>@Model.Email</dd>
+
+    <dt>Course</dt>
+    <dd>@Model.Course</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+
+    <input type="submit" value="Delete" class="btn btn-danger" />
+    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+}

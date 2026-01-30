@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Upload Students via Excel";
+}
+
+<h2>Upload Students via Excel</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (ViewBag.Errors != null)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (string err in ViewBag.Errors)
+            {
+                <li>@err</li>
+            }
+        </ul>
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@using (Html.BeginForm("UploadExcel", "Student", FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+{
+    <div class="form-group">
+        <label>Select Excel File (.xlsx)</label>
+        <input type="file" name="file" class="form-control" />
+    </div>
+
+    <br />
+
+    <input type="submit" value="Upload" class="btn btn-primary" />
+    @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-secondary" })
+}
